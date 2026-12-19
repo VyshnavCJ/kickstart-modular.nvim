@@ -29,6 +29,7 @@ return {
         'rust',
         'css',
         'java',
+        'http',
       }
       require('nvim-treesitter').install(parsers)
 
