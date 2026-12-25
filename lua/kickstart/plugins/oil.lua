@@ -19,6 +19,30 @@ return {
           ['<C-l>'] = false,
           ['<C-k>'] = false,
           ['<C-j>'] = false,
+          ['<C-p>'] = {
+            callback = function()
+              local oil = require 'oil'
+              local util = require 'oil.util'
+              local entry = oil.get_cursor_entry()
+              local preview_win = util.get_preview_win()
+
+              if preview_win and entry and vim.w[preview_win].oil_entry_id == entry.id then
+                require('oil.actions').preview.callback({})
+                return
+              end
+
+              local source_width = vim.api.nvim_win_get_width(0)
+              oil.open_preview({}, function(err)
+                if err then return end
+                local win = util.get_preview_win()
+                if win and vim.api.nvim_win_get_config(win).relative == '' then
+                  vim.api.nvim_win_set_width(win, math.floor(source_width * 0.8))
+                end
+              end)
+            end,
+            desc = 'Preview entry at 80% width',
+            mode = 'n',
+          },
           ['<M-h>'] = 'actions.select_split',
         },
         win_options = {

@@ -20,7 +20,7 @@ require('lazy').setup({
 
   require 'kickstart.plugins.sidekick',
 
-  require 'kickstart.plugins.neocodium',
+  require 'kickstart.plugins.copilot',
 
   require 'kickstart.plugins.tresitter-textobject',
 
