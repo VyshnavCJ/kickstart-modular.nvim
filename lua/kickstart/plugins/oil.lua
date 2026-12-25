@@ -27,7 +27,7 @@ return {
               local preview_win = util.get_preview_win()
 
               if preview_win and entry and vim.w[preview_win].oil_entry_id == entry.id then
-                require('oil.actions').preview.callback({})
+                require('oil.actions').preview.callback {}
                 return
               end
 
@@ -35,9 +35,7 @@ return {
               oil.open_preview({}, function(err)
                 if err then return end
                 local win = util.get_preview_win()
-                if win and vim.api.nvim_win_get_config(win).relative == '' then
-                  vim.api.nvim_win_set_width(win, math.floor(source_width * 0.8))
-                end
+                if win and vim.api.nvim_win_get_config(win).relative == '' then vim.api.nvim_win_set_width(win, math.floor(source_width * 0.85)) end
               end)
             end,
             desc = 'Preview entry at 80% width',
