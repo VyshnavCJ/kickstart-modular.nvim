@@ -5,6 +5,7 @@ return {
     'mfussenegger/nvim-dap',
     'nvim-telescope/telescope.nvim',
   },
+  cmd = 'Dotnet',
   ft = { 'cs', 'csproj', 'fs', 'fsproj' },
   config = function()
     local dotnet_tools = vim.fn.expand '~/.dotnet/tools'
@@ -256,10 +257,5 @@ return {
     vim.keymap.set('n', '<C-A-p>', '<cmd>Dotnet debug profile default<CR>', { nowait = true, desc = 'Debug .NET default profile' })
     vim.keymap.set('n', '<C-p>', '<cmd>Dotnet run profile default<CR>', { nowait = true, desc = 'Run .NET default profile' })
     vim.keymap.set('n', '<C-b>', dotnet.build_default_quickfix, { nowait = true, desc = 'Build .NET default project' })
-    vim.keymap.set({ 'n', 't' }, '<A-i>', '<cmd>Dotnet terminal toggle<CR>', {
-      noremap = true,
-      silent = true,
-      desc = 'Toggle .NET terminal',
-    })
   end,
 }

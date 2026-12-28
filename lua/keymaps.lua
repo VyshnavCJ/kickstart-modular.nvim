@@ -31,6 +31,31 @@ vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right win
 vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
 vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
 
+vim.keymap.set('i', '<C-l>', function()
+  local suggestion = package.loaded['copilot.suggestion']
+  if suggestion and suggestion.is_visible() then
+    suggestion.accept()
+    return ''
+  end
+  return '<C-l>'
+end, { expr = true, desc = 'Accept Copilot suggestion' })
+
+vim.keymap.set({ 'n', 't' }, '<A-i>', function()
+  local terminal_manager = package.loaded['easy-dotnet.terminal.manager']
+  local has_dotnet_terminal = terminal_manager and #terminal_manager.get_all() > 0
+  local buffer_name = vim.api.nvim_buf_get_name(0)
+  local project_path = buffer_name ~= '' and vim.fn.fnamemodify(buffer_name, ':p:h') or vim.fn.getcwd()
+  local dotnet_project = #vim.fs.find(function(name)
+    return name:match('%.slnx?$') or name:match('%.slnf$') or name:match('%.csproj$') or name:match('%.fsproj$') or name:match('%.vbproj$')
+  end, { path = project_path, upward = true, limit = 1 }) > 0
+
+  if has_dotnet_terminal or dotnet_project then
+    vim.cmd 'Dotnet terminal toggle'
+  else
+    vim.cmd 'ToggleTerm'
+  end
+end, { desc = 'Toggle .NET terminal or ToggleTerm' })
+
 vim.keymap.set('v', 'J', ":m '>+1<CR>gv=gv")
 vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
 
