@@ -6,7 +6,7 @@ return {
     'nvim-telescope/telescope.nvim',
   },
   cmd = 'Dotnet',
-  ft = { 'cs', 'csproj', 'fs', 'fsproj' },
+  ft = { 'cs', 'csproj', 'fs', 'fsproj', 'razor', 'cshtml' },
   config = function()
     local dotnet_tools = vim.fn.expand '~/.dotnet/tools'
     if vim.fn.isdirectory(dotnet_tools) == 1 and not vim.env.PATH:find(dotnet_tools, 1, true) then
@@ -44,6 +44,12 @@ return {
         enabled = true,
         preload_roslyn = true,
         restart_roslyn_on_branch_change = true,
+        razor = {
+          enabled = true,
+          html = {
+            enabled = true,
+          },
+        },
       },
       debugger = {
         engine = 'netcoredbg',

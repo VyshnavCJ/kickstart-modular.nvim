@@ -5,6 +5,11 @@ return {
     'stevearc/oil.nvim',
     dependencies = { 'nvim-tree/nvim-web-devicons' },
     config = function()
+      vim.uri = vim.uri or {}
+      vim.uri.from_fname = vim.uri.from_fname or vim.uri_from_fname
+      vim.uri.to_fname = vim.uri.to_fname or vim.uri_to_fname
+      vim.uri.to_buf = vim.uri.to_buf or vim.uri_to_bufnr
+
       CustomOilBar = function()
         local path = vim.fn.expand '%'
         path = path:gsub('oil://', '')

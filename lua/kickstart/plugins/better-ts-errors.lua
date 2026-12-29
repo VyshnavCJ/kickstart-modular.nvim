@@ -1,0 +1,13 @@
+---@module 'lazy'
+---@type LazySpec
+return {
+  'OlegGulevskyy/better-ts-errors.nvim',
+  dependencies = { 'MunifTanjim/nui.nvim' },
+  ft = { 'typescript', 'typescriptreact' },
+  opts = {
+    keymaps = {
+      toggle = '<leader>dd',
+      go_to_definition = '<leader>dx',
+    },
+  },
+}
