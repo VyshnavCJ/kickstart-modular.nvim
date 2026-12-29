@@ -220,7 +220,15 @@ return {
         angularls = {},
         cssls = {},
         emmet_language_server = {},
-        html = {},
+        html = {
+          settings = {
+            css = {
+              lint = {
+                validProperties = {},
+              },
+            },
+          },
+        },
         --
         lua_ls = {
           -- cmd = { ... },

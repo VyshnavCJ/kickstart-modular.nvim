@@ -8,6 +8,8 @@ return {
     branch = 'main',
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter-intro`
     config = function()
+      vim.treesitter.language.register('html', { 'cshtml', 'razor' })
+
       -- ensure basic parser are installed
       local parsers = {
         'bash',

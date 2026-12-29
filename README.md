@@ -41,6 +41,7 @@ External Requirements:
 - Emoji fonts (Ubuntu only, and only if you want emoji!) `sudo apt install fonts-noto-color-emoji`
 - Language Setup:
   - If you want to write Typescript, you need `npm`
+  - Angular language server requires Node.js `^22.22.3`, `^24.15.0`, or `>=26.0.0` (Node.js 25 is unsupported)
   - If you want to write Golang, you will need `go`
   - etc.
 
