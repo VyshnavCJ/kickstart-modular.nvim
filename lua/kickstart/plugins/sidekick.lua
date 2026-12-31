@@ -1,14 +1,17 @@
 return {
   'folke/sidekick.nvim',
-  opts = {
-    -- add any options here
-    cli = {
-      mux = {
-        backend = 'zellij',
-        enabled = true,
+  opts = function()
+    if vim.uri and not vim.uri.from_buf then vim.uri.from_buf = vim.uri_from_bufnr end
+    return {
+      -- add any options here
+      cli = {
+        mux = {
+          backend = 'zellij',
+          enabled = true,
+        },
       },
-    },
-  },
+    }
+  end,
   keys = {
     {
       '<tab>',

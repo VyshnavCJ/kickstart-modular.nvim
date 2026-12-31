@@ -22,7 +22,9 @@ require('lazy').setup({
 
   require 'kickstart.plugins.copilot',
 
-  require 'kickstart.plugins.tresitter-textobject',
+  require 'kickstart.plugins.treesitter-textobjects',
+
+  require 'kickstart.plugins.nvim-surround',
 
   require 'kickstart.plugins.trouble',
 
@@ -38,7 +40,7 @@ require('lazy').setup({
 
   require 'kickstart.plugins.lazygit',
 
-  require 'kickstart.plugins.lazynuget',
+  require 'kickstart.plugins.toggleterm',
 
   require 'kickstart.plugins.vim-tmux-navigator',
 
