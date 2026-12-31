@@ -7,6 +7,8 @@ return {
     version = '1.*',
     dependencies = {
       'saghen/blink.compat',
+      -- GitHub Copilot completion source for blink.cmp (uses the copilot LSP)
+      'fang2hou/blink-copilot',
       -- Snippet Engine
       {
         'L3MON4D3/LuaSnip',
@@ -75,7 +77,7 @@ return {
       },
 
       sources = {
-        default = { 'lsp', 'path', 'snippets', 'lazydev' },
+        default = { 'lsp', 'path', 'snippets', 'lazydev', 'copilot' },
         per_filetype = {
           sql = { 'snippets', 'dadbod', 'buffer' },
           mysql = { 'snippets', 'dadbod', 'buffer' },
@@ -84,6 +86,12 @@ return {
         providers = {
           lazydev = { module = 'lazydev.integrations.blink', score_offset = 100 },
           dadbod = { name = 'Dadbod', module = 'vim_dadbod_completion.blink' },
+          copilot = {
+            name = 'copilot',
+            module = 'blink-copilot',
+            score_offset = 100, -- Prefer AI suggestions over LSP
+            async = true,
+          },
         },
       },
       snippets = { preset = 'luasnip' },

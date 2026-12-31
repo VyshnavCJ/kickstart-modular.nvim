@@ -20,7 +20,8 @@ require('lazy').setup({
 
   require 'kickstart.plugins.sidekick',
 
-  require 'kickstart.plugins.copilot',
+  -- Disabled inline ghost text; using sidekick.nvim NES instead
+  -- require 'kickstart.plugins.copilot',
 
   require 'kickstart.plugins.treesitter-textobjects',
 
@@ -53,6 +54,10 @@ require('lazy').setup({
   require 'kickstart.plugins.conform',
 
   require 'kickstart.plugins.blink-cmp',
+
+  -- Minuet (Codestral) is set up in lua/kickstart/plugins/minuet.lua but disabled
+  -- for now; uncomment to switch the blink.cmp source back to minuet.
+  -- require 'kickstart.plugins.minuet',
 
   require 'kickstart.plugins.tokyonight',
 

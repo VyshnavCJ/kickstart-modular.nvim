@@ -281,6 +281,16 @@ return {
           end,
         },
       }
+
+      -- Copilot LSP: used by sidekick.nvim for Next Edit Suggestions (NES)
+      -- and blink-copilot for completion menu suggestions.
+      -- Sign in once with `:LspCopilotSignIn` after opening a file.
+      vim.lsp.config('copilot', {
+        settings = {
+          enableAutoCompletions = true,
+        },
+      })
+      vim.lsp.enable 'copilot'
     end,
   },
 }
